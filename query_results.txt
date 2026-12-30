@@ -1,0 +1,91 @@
+Week 3 — Business Data Analysis Using SQL (Verified Query Outputs)
+==================================================================
+
+=== Query 1 (SELECT): Preview all customers ===
++-------------+----------------+-----------+--------+----------------+
+| customer_id | customer_name  | city      | region | segment        |
++-------------+----------------+-----------+--------+----------------+
+| 101         | Aarav Sharma   | Mumbai    | West   | Consumer       |
+| 102         | Priya Verma    | Delhi     | North  | Corporate      |
+| 103         | Rohan Nair     | Bengaluru | South  | Small Business |
+| 104         | Ananya Iyer    | Chennai   | South  | Consumer       |
+| 105         | Kabir Mehta    | Jaipur    | North  | Small Business |
+| 106         | Neha Kulkarni  | Pune      | West   | Corporate      |
+| 107         | Vikram Reddy   | Hyderabad | South  | Consumer       |
+| 108         | Simran Kaur    | Delhi     | North  | Consumer       |
+| 109         | Arjun Deshmukh | Mumbai    | West   | Corporate      |
+| 110         | Meera Joshi    | Jaipur    | North  | Consumer       |
++-------------+----------------+-----------+--------+----------------+
+
+=== Query 2 (WHERE): High-value orders with net sales >= 15,000 INR ===
++---------+------------+------------------+---------------------+----------+---------------+----------------+
+| sale_id | order_date | product_category | product_name        | quantity | net_sales_inr | payment_method |
++---------+------------+------------------+---------------------+----------+---------------+----------------+
+| 1012    | 2026-06-29 | Electronics      | 27-inch Monitor     | 4        | 53996.4       | Credit Card    |
+| 1017    | 2026-09-09 | Office           | Standing Desk       | 3        | 49950.0       | Net Banking    |
+| 1002    | 2026-01-18 | Electronics      | 27-inch Monitor     | 3        | 42747.15      | Credit Card    |
+| 1009    | 2026-05-10 | Office           | Standing Desk       | 2        | 35150.0       | Credit Card    |
+| 1024    | 2026-11-19 | Office           | Ergonomic Chair     | 5        | 33995.75      | Net Banking    |
+| 1022    | 2026-11-04 | Electronics      | Portable SSD 1TB    | 5        | 31870.75      | Credit Card    |
+| 1003    | 2026-02-04 | Office           | Ergonomic Chair     | 4        | 28796.4       | Net Banking    |
+| 1020    | 2026-10-16 | Electronics      | 27-inch Monitor     | 2        | 26998.2       | Credit Card    |
+| 1006    | 2026-03-19 | Electronics      | Portable SSD 1TB    | 4        | 26996.4       | Net Banking    |
+| 1011    | 2026-06-14 | Office           | Laser Printer       | 2        | 21598.2       | Net Banking    |
+| 1014    | 2026-07-23 | Office           | Ergonomic Chair     | 3        | 21597.3       | Credit Card    |
+| 1005    | 2026-03-02 | Electronics      | Mechanical Keyboard | 5        | 16570.75      | Credit Card    |
++---------+------------+------------------+---------------------+----------+---------------+----------------+
+
+=== Query 3 (ORDER BY): Top 5 highest-revenue individual orders ===
++---------+------------+-----------------+----------+------------+--------------+---------------+
+| sale_id | order_date | product_name    | quantity | unit_price | discount_pct | net_sales_inr |
++---------+------------+-----------------+----------+------------+--------------+---------------+
+| 1012    | 2026-06-29 | 27-inch Monitor | 4        | 14999      | 10           | 53996.4       |
+| 1017    | 2026-09-09 | Standing Desk   | 3        | 18500      | 10           | 49950.0       |
+| 1002    | 2026-01-18 | 27-inch Monitor | 3        | 14999      | 5            | 42747.15      |
+| 1009    | 2026-05-10 | Standing Desk   | 2        | 18500      | 5            | 35150.0       |
+| 1024    | 2026-11-19 | Ergonomic Chair | 5        | 7999       | 15           | 33995.75      |
++---------+------------+-----------------+----------+------------+--------------+---------------+
+
+=== Query 4 (GROUP BY): Revenue, orders, and units sold by product category ===
++------------------+--------------+-------------+-----------------------+---------------------+
+| product_category | total_orders | total_units | total_net_revenue_inr | avg_order_value_inr |
++------------------+--------------+-------------+-----------------------+---------------------+
+| Electronics      | 12           | 41          | 244513.25             | 20376.1             |
+| Office           | 7            | 20          | 201286.8              | 28755.26            |
+| Home & Kitchen   | 6            | 10          | 27085.55              | 4514.26             |
+| Apparel          | 5            | 11          | 19474.95              | 3894.99             |
++------------------+--------------+-------------+-----------------------+---------------------+
+
+=== Query 5 (GROUP BY): Orders and revenue by payment method ===
++------------------+--------------+-----------------------+
+| payment_method   | total_orders | total_net_revenue_inr |
++------------------+--------------+-----------------------+
+| Credit Card      | 9            | 249657.0              |
+| Net Banking      | 5            | 161336.75             |
+| UPI              | 12           | 68944.2               |
+| Debit Card       | 2            | 7375.5                |
+| Cash on Delivery | 2            | 5047.1                |
++------------------+--------------+-----------------------+
+
+=== Query 6 (INNER JOIN): City-wise revenue combining customers and sales ===
++-----------+--------+------------------+--------------+-----------------------+
+| city      | region | active_customers | total_orders | total_net_revenue_inr |
++-----------+--------+------------------+--------------+-----------------------+
+| Bengaluru | South  | 2                | 4            | 126472.85             |
+| Delhi     | North  | 2                | 4            | 101083.65             |
+| Mumbai    | West   | 3                | 7            | 84302.45              |
+| Pune      | West   | 2                | 3            | 58266.75              |
+| Hyderabad | South  | 2                | 4            | 43626.05              |
+| Jaipur    | North  | 2                | 4            | 41116.2               |
+| Kolkata   | East   | 1                | 2            | 32125.5               |
+| Chennai   | South  | 1                | 2            | 5367.1                |
++-----------+--------+------------------+--------------+-----------------------+
+
+=== Query 7 (INNER JOIN): Customer segment performance combining customers and sales ===
++----------------+----------------+--------------+-----------------------+---------------------+
+| segment        | customer_count | total_orders | total_net_revenue_inr | avg_order_value_inr |
++----------------+----------------+--------------+-----------------------+---------------------+
+| Corporate      | 4              | 8            | 301704.65             | 37713.08            |
+| Small Business | 4              | 8            | 130849.8              | 16356.23            |
+| Consumer       | 7              | 14           | 59806.1               | 4271.86             |
++----------------+----------------+--------------+-----------------------+---------------------+
